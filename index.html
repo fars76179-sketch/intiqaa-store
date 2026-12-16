@@ -1,0 +1,366 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090909">
+<title>انتقاء | INTIQAA</title>
+<style>
+:root {
+  --gold:#d5b36b;
+  --bg:#090909;
+  --card:#171717;
+  --text:#f5f1e8;
+  --muted:#aaa397;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial,Tahoma,sans-serif;
+  line-height:1.8;
+}
+header{
+  padding:16px 6%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-bottom:1px solid #393126;
+  position:sticky;
+  top:0;
+  background:#090909f2;
+  z-index:5;
+}
+.logo{
+  font-size:25px;
+  font-weight:bold;
+  color:var(--gold);
+}
+.logo small{
+  display:block;
+  font-size:10px;
+  letter-spacing:5px;
+  text-align:center;
+}
+button{
+  background:transparent;
+  color:var(--gold);
+  border:1px solid var(--gold);
+  padding:9px 15px;
+  border-radius:7px;
+  cursor:pointer;
+}
+.hero{
+  text-align:center;
+  padding:85px 20px;
+  background:radial-gradient(ellipse,#382b17,#090909 70%);
+}
+.gold{color:var(--gold)}
+.hero h1{
+  font-size:clamp(38px,7vw,65px);
+  margin:12px;
+}
+.hero p{
+  color:var(--muted);
+  max-width:600px;
+  margin:15px auto 25px;
+}
+.cta{
+  display:inline-block;
+  background:var(--gold);
+  color:#111;
+  padding:11px 25px;
+  border-radius:7px;
+  text-decoration:none;
+  font-weight:bold;
+}
+main{
+  max-width:1100px;
+  margin:auto;
+  padding:40px 5%;
+}
+h2{color:var(--gold)}
+input{
+  width:100%;
+  padding:13px;
+  background:var(--card);
+  color:white;
+  border:1px solid #55462b;
+  border-radius:8px;
+  margin:10px 0 20px;
+  font-size:15px;
+}
+.categories{
+  display:flex;
+  gap:9px;
+  flex-wrap:wrap;
+  margin:15px 0 25px;
+}
+.categories button.active{
+  background:var(--gold);
+  color:#111;
+}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:17px;
+}
+.card{
+  background:var(--card);
+  border:1px solid #393126;
+  border-radius:12px;
+  padding:20px;
+  text-align:center;
+  transition:.2s;
+}
+.card:hover{
+  transform:translateY(-4px);
+  border-color:var(--gold);
+}
+.art{
+  font-size:55px;
+  padding:15px;
+}
+.card h3{margin:5px}
+.card p{
+  color:var(--muted);
+  font-size:14px;
+  min-height:48px;
+}
+.card a{
+  display:inline-block;
+  color:var(--gold);
+  text-decoration:none;
+  font-weight:bold;
+  margin-top:10px;
+}
+.about{
+  background:var(--card);
+  text-align:center;
+  padding:40px 20px;
+  margin-top:45px;
+}
+footer{
+  text-align:center;
+  color:#928a7c;
+  padding:25px;
+  font-size:12px;
+  border-top:1px solid #393126;
+}
+.empty{
+  grid-column:1/-1;
+  text-align:center;
+  color:var(--muted);
+  padding:30px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">
+    انتقاء
+    <small>INTIQAA</small>
+  </div>
+  <button onclick="changeLang()" id="language">English</button>
+</header>
+
+<section class="hero">
+  <div class="gold" id="eyebrow">اختيارات تستحق</div>
+  <h1 id="headline">لأن الاختيار <span class="gold">فنّ</span></h1>
+  <p id="intro">
+    ننتقي لك منتجات مميزة تجمع بين الجودة والفائدة والأناقة،
+    لتصل إلى خيارات تستحق وقتك.
+  </p>
+  <a href="#products" class="cta" id="discover">اكتشف الاختيارات</a>
+</section>
+
+<main id="products">
+  <h2 id="sectionTitle">مختارات انتقاء</h2>
+  <input id="search" placeholder="ابحث عن منتج..." oninput="render()">
+  <div class="categories" id="categories"></div>
+  <div class="grid" id="grid"></div>
+</main>
+
+<section class="about">
+  <h2 id="aboutTitle">عن انتقاء</h2>
+  <p id="aboutText">
+    ذوقٌ في الاختيار، ووضوحٌ في التجربة.
+  </p>
+</section>
+
+<footer>
+  © 2026 INTIQAA | انتقاء
+  <p id="disclaimer">
+    قد نحصل على عمولة عند الشراء عبر بعض الروابط دون تكلفة إضافية عليك.
+  </p>
+</footer>
+
+<script>
+// أضف رابط العمولة مكان url:"" لكل منتج
+const products = [
+  {
+    name:"سماعات لاسلكية",
+    en:"Wireless Earbuds",
+    desc:"صوت واضح وتصميم عملي للاستخدام اليومي.",
+    enDesc:"Clear sound for everyday use.",
+    cat:"electronics",
+    icon:"🎧",
+    platform:"AliExpress",
+    url:""
+  },
+  {
+    name:"شاحن سريع",
+    en:"Fast Charger",
+    desc:"شاحن عملي لأجهزتك.",
+    enDesc:"A practical charger for your devices.",
+    cat:"electronics",
+    icon:"🔌",
+    platform:"AliExpress",
+    url:""
+  },
+  {
+    name:"منظم سيارة",
+    en:"Car Organizer",
+    desc:"يساعدك على ترتيب أغراضك داخل السيارة.",
+    enDesc:"Keep your car organized.",
+    cat:"cars",
+    icon:"🚘",
+    platform:"Noon",
+    url:""
+  },
+  {
+    name:"إضاءة منزلية",
+    en:"Home Lighting",
+    desc:"لمسة أنيقة تضيف أجواء مميزة لمنزلك.",
+    enDesc:"A stylish touch for your home.",
+    cat:"home",
+    icon:"💡",
+    platform:"AliExpress",
+    url:""
+  },
+  {
+    name:"ساعة وإكسسوارات",
+    en:"Watch & Accessories",
+    desc:"إكسسوارات بتصميم أنيق.",
+    enDesc:"Elegant everyday accessories.",
+    cat:"accessories",
+    icon:"⌚",
+    platform:"Noon",
+    url:""
+  },
+  {
+    name:"أدوات العناية",
+    en:"Care Products",
+    desc:"أساسيات العناية اليومية.",
+    enDesc:"Daily personal care essentials.",
+    cat:"accessories",
+    icon:"✨",
+    platform:"AliExpress",
+    url:""
+  }
+];
+
+let lang = "ar";
+let category = "all";
+
+const cats = [
+  ["all","الكل","All"],
+  ["electronics","إلكترونيات","Electronics"],
+  ["cars","السيارات","Cars"],
+  ["home","المنزل","Home"],
+  ["accessories","العناية والإكسسوارات","Accessories"]
+];
+
+function render(){
+  const query = document.getElementById("search").value.toLowerCase();
+
+  document.getElementById("categories").innerHTML =
+    cats.map(c => `
+      <button class="${category===c[0]?'active':''}"
+      onclick="category='${c[0]}';render()">
+      ${lang==="ar"?c[1]:c[2]}
+      </button>
+    `).join("");
+
+  const list = products.filter(p =>
+    (category==="all" || p.cat===category) &&
+    (p.name+" "+p.en+" "+p.desc+" "+p.enDesc)
+      .toLowerCase().includes(query)
+  );
+
+  document.getElementById("grid").innerHTML = list.length
+    ? list.map(p => `
+      <article class="card">
+        <div class="art">${p.icon}</div>
+        <h3>${lang==="ar"?p.name:p.en}</h3>
+        <p>${lang==="ar"?p.desc:p.enDesc}</p>
+        <small>${p.platform}</small><br>
+        ${
+          p.url
+          ? `<a href="${p.url}" target="_blank" rel="noopener sponsored">
+             ${lang==="ar"?"تسوق الآن ←":"Shop now →"}
+             </a>`
+          : `<span class="gold">${lang==="ar"?"قريباً":"Coming soon"}</span>`
+        }
+      </article>
+    `).join("")
+    : `<div class="empty">${lang==="ar"?"لا توجد منتجات مطابقة":"No matching products"}</div>`;
+}
+
+function changeLang(){
+  lang = lang==="ar"?"en":"ar";
+
+  document.documentElement.lang=lang;
+  document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+
+  document.getElementById("language").textContent =
+    lang==="ar"?"English":"العربية";
+
+  document.getElementById("eyebrow").textContent =
+    lang==="ar"?"اختيارات تستحق":"CURATED FINDS";
+
+  document.getElementById("headline").innerHTML =
+    lang==="ar"
+    ? 'لأن الاختيار <span class="gold">فنّ</span>'
+    : 'Because choosing is an <span class="gold">art</span>';
+
+  document.getElementById("intro").textContent =
+    lang==="ar"
+    ? "ننتقي لك منتجات مميزة تجمع بين الجودة والفائدة والأناقة، لتصل إلى خيارات تستحق وقتك."
+    : "We curate standout products that bring together quality, usefulness and style.";
+
+  document.getElementById("discover").textContent =
+    lang==="ar"?"اكتشف الاختيارات":"Explore the picks";
+
+  document.getElementById("sectionTitle").textContent =
+    lang==="ar"?"مختارات انتقاء":"INTIQAA Selection";
+
+  document.getElementById("search").placeholder =
+    lang==="ar"?"ابحث عن منتج...":"Search products...";
+
+  document.getElementById("aboutTitle").textContent =
+    lang==="ar"?"عن انتقاء":"About INTIQAA";
+
+  document.getElementById("aboutText").textContent =
+    lang==="ar"
+    ?"ذوقٌ في الاختيار، ووضوحٌ في التجربة."
+    :"Thoughtful choices. A clear experience.";
+
+  document.getElementById("disclaimer").textContent =
+    lang==="ar"
+    ?"قد نحصل على عمولة عند الشراء عبر بعض الروابط دون تكلفة إضافية عليك."
+    :"We may earn a commission from qualifying purchases at no extra cost to you.";
+
+  render();
+}
+
+render();
+</script>
+
+</body>
+</html>
